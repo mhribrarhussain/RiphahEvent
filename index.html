@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riphah Event Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Riphah Event Dashboard</h1>
+    </header>
+
+    <div class="container">
+        <div class="top-actions">
+            <input 
+                type="text" 
+                class="search-bar" 
+                id="searchInput" 
+                placeholder="Search by Event Part or CR/GR Responsible..."
+                autocomplete="off"
+            >
+            <button class="add-btn" onclick="openAddModal()">+ Add Event</button>
+        </div>
+
+        <div class="table-wrapper">
+            <table id="eventTable">
+                <thead>
+                    <tr>
+                        <th>Event Part</th>
+                        <th>CR/GR Responsible</th>
+                        <th>Participants</th>
+                        <th>Time Slot</th>
+                        <th>Room/Location</th>
+                        <th>Resources Needed</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                </tbody>
+            </table>
+        </div>
+
+        <div class="cards-container" id="cardsContainer">
+        </div>
+
+        <p class="hint">Tap on any event to edit. Tap Status to change it quickly.</p>
+    </div>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modalTitle">Edit Event</h2>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="editIndex" value="-1">
+                
+                <div class="form-group">
+                    <label for="eventPart">Event Part</label>
+                    <input type="text" id="eventPart" placeholder="e.g., Welcome Speech">
+                </div>
+                
+                <div class="form-group">
+                    <label for="responsible">CR/GR Responsible</label>
+                    <input type="text" id="responsible" placeholder="e.g., Ahmed Khan">
+                </div>
+                
+                <div class="form-group">
+                    <label for="participants">Participants</label>
+                    <input type="text" id="participants" placeholder="e.g., 50 Students">
+                </div>
+                
+                <div class="form-group">
+                    <label for="timeSlot">Time Slot</label>
+                    <input type="text" id="timeSlot" placeholder="e.g., 9:00 AM - 10:00 AM">
+                </div>
+                
+                <div class="form-group">
+                    <label for="location">Room/Location</label>
+                    <input type="text" id="location" placeholder="e.g., Main Auditorium">
+                </div>
+                
+                <div class="form-group">
+                    <label for="resources">Resources Needed</label>
+                    <input type="text" id="resources" placeholder="e.g., Microphone, Projector">
+                </div>
+                
+                <div class="form-group">
+                    <label for="status">Status</label>
+                    <select id="status">
+                        <option value="not-started">Not Started</option>
+                        <option value="ongoing">Ongoing</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </div>
+            </div>
+            <div class="delete-row" id="deleteRow" style="display: none;">
+                <button class="btn btn-delete" onclick="deleteEvent()" style="width: 100%;">Delete Event</button>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-cancel" onclick="closeModal()">Cancel</button>
+                <button class="btn btn-save" onclick="saveEvent()">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
